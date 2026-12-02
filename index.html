@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIBO</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #100b19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 20px;
+  font-size: 30px;
+  font-weight: bold;
+  color: #c084fc;
+  text-align: center;
+}
+nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+  background: #21152e;
+  position: sticky;
+  top: 0;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+main {
+  padding: 18px;
+  max-width: 600px;
+  margin: auto;
+}
+h2 {
+  color: #d8b4fe;
+}
+.story {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+.story div {
+  min-width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: linear-gradient(45deg,#9333ea,#ec4899);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+.post {
+  background: #21152e;
+  border-radius: 15px;
+  padding: 16px;
+  margin-top: 20px;
+}
+.post button {
+  background: none;
+  border: none;
+  color: #e9d5ff;
+  font-size: 17px;
+  padding: 8px;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+}
+footer {
+  text-align: center;
+  color: #c084fc;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>💜 VIBO</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#videos">Videos</a>
+<a href="#chat">Chat</a>
+<a href="#profile">Profile</a>
+</nav>
+
+<main id="home">
+<h2>Stories ✨</h2>
+
+<div class="story">
+<div>+</div>
+<div>Ali</div>
+<div>Sara</div>
+<div>John</div>
+<div>VIBO</div>
+</div>
+
+<section id="videos">
+<h2>For You 🎥</h2>
+
+<div class="post">
+<h3>💜 Welcome to VIBO</h3>
+<p>Your world. Your videos. Your friends.</p>
+<button onclick="like(this)">❤️ 0 Like</button>
+<button onclick="comment()">💬 Comment</button>
+</div>
+
+<div class="post">
+<h3>🌟 VIBO Community</h3>
+<p>Share your moments with everyone!</p>
+<button onclick="like(this)">❤️ 0 Like</button>
+<button onclick="comment()">💬 Comment</button>
+</div>
+</section>
+
+<section id="chat">
+<h2>Messages 💬</h2>
+<input placeholder="Write a message...">
+</section>
+
+<section id="profile">
+<h2>My Profile 👤</h2>
+<p>Welcome to your VIBO profile!</p>
+</section>
+
+</main>
+
+<footer>Made with 💜 VIBO © 2026</footer>
+
+<script>
+function like(button) {
+  let count = Number(button.dataset.count || 0);
+  count++;
+  button.dataset.count = count;
+  button.innerText = "❤️ " + count + " Like";
+}
+
+function comment() {
+  alert("Comments coming soon!");
+}
+</script>
+
+</body>
+</html>
