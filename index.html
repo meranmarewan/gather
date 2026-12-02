@@ -12,6 +12,43 @@ nav { display: flex; justify-content: space-around; padding: 15px 5px; backgroun
 nav a { color: white; text-decoration: none; font-size: 16px; font-weight: bold; }
 main { padding: 10px; max-width: 500px; margin: auto; display: none; }
 h2 { color: #d8b4fe; font-size: 20px; margin-top: 20px; }
+<style>
+.login-section {
+  max-width: 400px;
+  margin: 50px auto;
+  background: #21152e;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+.login-input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #331c4e;
+  background: #100b19;
+  color: white;
+}
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  background: #c084fc;
+  color: #100b19;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+<div class="login-section">
+  <h2 style="color: #c084fc;">چوونەژوورەوە</h2>
+  <input type="email" class="login-input" placeholder="ئیمەیڵەکەت">
+  <input type="password" class="login-input" placeholder="وشەی نهێنی">
+  <button class="login-btn">چوونەژوورەوە</button>
+</div>
 
 /* Stories */
 .story-container { display: flex; gap: 15px; overflow-x: auto; padding: 10px 0; }
