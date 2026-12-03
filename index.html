@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ku">
+<html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIBO - سۆشیال میدیای نوێ</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #100b19; color: white; font-family: sans-serif; text-align: center; }
+    body { margin: 0; background: #100b19; color: white; font-family: sans-serif; }
     
-    /* Login Section Styles */
+    /* بەشی چوونەژوورەوە */
     .login-section {
       max-width: 400px;
       margin: 50px auto;
@@ -29,7 +29,7 @@
     .login-btn {
       width: 100%;
       padding: 12px;
-      margin-top: 15px;
+      margin-top: 10px;
       border-radius: 8px;
       border: none;
       background: #4ecca3;
@@ -37,19 +37,110 @@
       font-weight: bold;
       cursor: pointer;
     }
+    .forgot-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #a78bfa;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* بەشی پەڕەی سەرەکی (دوای لۆگین) */
+    #appSection {
+      display: none;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #21152e;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .logout-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .post-box {
+      background: #21152e;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .post-box textarea {
+      width: 100%;
+      height: 80px;
+      background: #100b19;
+      color: white;
+      border: 1px solid #331c4e;
+      border-radius: 8px;
+      padding: 10px;
+      resize: none;
+      font-family: inherit;
+    }
+    .post-card {
+      background: #21152e;
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border-right: 4px solid #4ecca3;
+    }
+    .post-author {
+      font-size: 13px;
+      color: #a78bfa;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Login Section -->
-  <div class="login-section">
-    <h2>چوونەژوورەوە بۆ VIBO</h2>
+  <!-- 1. شاشەی چوونەژوورەوە -->
+  <div id="authSection" class="login-section">
+    <h2>بەخێربێیت بۆ VIBO</h2>
     <input type="email" id="email" class="login-input" placeholder="ئیمەیڵ بنووسە">
     <input type="password" id="password" class="login-input" placeholder="وشەی نهێنی بنووسە">
-    <br>
     <button id="loginBtn" class="login-btn">چوونەژوورەوە</button>
-    <button id="signupBtn" class="login-btn" style="margin-top: 5px; background: #331c4e; color: white;">دروستکردنی ئەکاونت</button>
-    <p id="authMsg" style="margin-top: 10px; font-size: 14px;"></p>
+    <button id="signupBtn" class="login-btn" style="background: #331c4e; color: white;">دروستکردنی ئەکاونت</button>
+    
+    <div>
+      <span id="forgotBtn" class="forgot-link">وشەی نهێنیت لەبیرچووەتەوە؟</span>
+    </div>
+    <p id="authMsg" style="margin-top: 15px; font-size: 14px;"></p>
+  </div>
+
+  <!-- 2. شاشەی سەرەکی ماڵپەڕ (دوای چوونەژوورەوە دەکرێتەوە) -->
+  <div id="appSection">
+    <div class="navbar">
+      <h2 style="margin: 0; color: #4ecca3;">VIBO</h2>
+      <div>
+        <span id="userEmailDisplay" style="font-size: 13px; margin-left: 10px; color: #ccc;"></span>
+        <button id="logoutBtn" class="logout-btn">چوونەدەرەوە</button>
+      </div>
+    </div>
+
+    <!-- بەشی نووسینی پۆستی نوێ -->
+    <div class="post-box">
+      <textarea id="postInput" placeholder="بیر لە چی دەکەیتەوە؟ لێرە بینووسە..."></textarea>
+      <button id="publishBtn" class="login-btn">بڵاوکردنەوە</button>
+    </div>
+
+    <!-- لیستی پۆستەکان -->
+    <div id="feedContainer">
+      <div class="post-card">
+        <div class="post-author">بەڕێوەبەری VIBO</div>
+        <div>بەخێربێن بۆ تۆڕی کۆمەڵایەتی VIBO! لێرەوە دەتوانن پۆستەکانتان بڵاوبکەنەوە.</div>
+      </div>
+    </div>
   </div>
 
   <!-- Firebase Scripts -->
@@ -66,21 +157,56 @@
     };
     firebase.initializeApp(firebaseConfig);
 
-    // Authentication Logic
+    const authSection = document.getElementById('authSection');
+    const appSection = document.getElementById('appSection');
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
-    const loginBtn = document.getElementById('loginBtn');
-    const signupBtn = document.getElementById('signupBtn');
     const authMsg = document.getElementById('authMsg');
+    const userEmailDisplay = document.getElementById('userEmailDisplay');
 
-    signupBtn.addEventListener('click', () => {
-      const email = emailInput.value;
-      const password = passwordInput.value;
-      
-      firebase.auth().createUserWithEmailAndPassword(email, password)
+    // چاودێریکردنی دۆخی بەکارهێنەر (ئایا لە ژوورەوەیە یان نا)
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        // ئەگەر لۆگین ببێت، شاشەی سەرەکی بکەرەوە
+        authSection.style.display = 'none';
+        appSection.style.display = 'block';
+        userEmailDisplay.innerText = user.email;
+      } else {
+        // ئەگەر لۆگین نەبێت، شاشەی لۆگین پیشان بدە
+        authSection.style.display = 'block';
+        appSection.style.display = 'none';
+      }
+    });
+
+    // دروستکردنی ئەکاونت
+    document.getElementById('signupBtn').addEventListener('click', () => {
+      firebase.auth().createUserWithEmailAndPassword(emailInput.value, passwordInput.value)
+        .catch((error) => {
+          authMsg.style.color = '#ff6b6b';
+          authMsg.innerText = 'هەڵە: ' + error.message;
+        });
+    });
+
+    // چوونەژوورەوە
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      firebase.auth().signInWithEmailAndPassword(emailInput.value, passwordInput.value)
+        .catch((error) => {
+          authMsg.style.color = '#ff6b6b';
+          authMsg.innerText = 'هەڵە: ' + error.message;
+        });
+    });
+
+    // گەڕاندنەوەی وشەی نهێنی
+    document.getElementById('forgotBtn').addEventListener('click', () => {
+      if (!emailInput.value) {
+        authMsg.style.color = '#ff6b6b';
+        authMsg.innerText = 'تکایە سەرەتا ئیمەیڵەکەت بنووسە!';
+        return;
+      }
+      firebase.auth().sendPasswordResetEmail(emailInput.value)
         .then(() => {
           authMsg.style.color = '#4ecca3';
-          authMsg.innerText = 'ئەکاونت بە سەرکەوتوویی دروستکرا!';
+          authMsg.innerText = 'لینکی گۆڕینی وشەی نهێنی نێردرا بۆ ئیمەیڵەکەت!';
         })
         .catch((error) => {
           authMsg.style.color = '#ff6b6b';
@@ -88,19 +214,25 @@
         });
     });
 
-    loginBtn.addEventListener('click', () => {
-      const email = emailInput.value;
-      const password = passwordInput.value;
-      
-      firebase.auth().signInWithEmailAndPassword(email, password)
-        .then(() => {
-          authMsg.style.color = '#4ecca3';
-          authMsg.innerText = 'بە سەرکەوتوویی چووکە ژوورەوە!';
-        })
-        .catch((error) => {
-          authMsg.style.color = '#ff6b6b';
-          authMsg.innerText = 'هەڵە: ' + error.message;
-        });
+    // چوونەدەرەوە
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      firebase.auth().signOut();
+    });
+
+    // بڵاوکردنەوەی پۆست لەسەر شاشە
+    document.getElementById('publishBtn').addEventListener('click', () => {
+      const text = document.getElementById('postInput').value.trim();
+      if (!text) return;
+
+      const user = firebase.auth().currentUser;
+      const postHTML = `
+        <div class="post-card">
+          <div class="post-author">${user.email}</div>
+          <div>${text}</div>
+        </div>
+      `;
+      document.getElementById('feedContainer').insertAdjacentHTML('afterbegin', postHTML);
+      document.getElementById('postInput').value = '';
     });
   </script>
 
