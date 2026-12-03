@@ -1,246 +1,108 @@
 <!DOCTYPE html>
 <html lang="ku">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIBO - سۆشیاڵ میدیای نوێ</title>
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #100b19; color: white; font-family: sans-serif; }
-header { padding: 15px; font-size: 28px; font-weight: bold; color: #c084fc; text-align: center; border-bottom: 1px solid #21152e; }
-
-/* Login Section Styles */
-.login-section {
-  max-width: 400px;
-  margin: 50px auto;
-  background: #21152e;
-  padding: 30px;
-  border-radius: 15px;
-  text-align: center;
-}
-.login-input {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 8px;
-  border: 1px solid #331c4e;
-  background: #100b19;
-  color: white;
-}
-.login-btn {
-  width: 100%;
-  padding: 12px;
-  margin-top: 15px;
-  border-radius: 8px;
-  border: none;
-  background: #c084fc;
-  color: #100b19;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* Main Content Styles (Initially Hidden) */
-main { display: none; padding: 10px; max-width: 500px; margin: auto; }
-
-nav { display: flex; justify-content: space-around; padding: 15px 5px; background: #21152e; position: sticky; top: 0; z-index: 100; }
-nav a { color: white; text-decoration: none; font-size: 16px; font-weight: bold; }
-h2 { color: #d8b4fe; font-size: 20px; margin-top: 20px; }
-
-.story-container { display: flex; gap: 15px; overflow-x: auto; padding: 10px 0; }
-.story-ring { min-width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(45deg,#9333ea,#ec4899); padding: 3px; display: grid; place-items: center; cursor: pointer; }
-.story-ring.add { background: #331c4e; border: 2px dashed #c084fc; }
-.story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #000; }
-
-.feed-container { display: flex; flex-direction: column; gap: 20px; }
-.video-card { background: #000; border-radius: 15px; overflow: hidden; position: relative; height: 70vh; display: flex; align-items: center; justify-content: center; }
-.video-card video { width: 100%; height: 100%; object-fit: cover; }
-.video-info { position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 10px; backdrop-filter: blur(5px); }
-.video-actions { display: flex; gap: 15px; margin-top: 10px; }
-.action-btn { background: none; border: none; color: white; font-size: 16px; display: flex; align-items: center; gap: 5px; cursor: pointer; }
-
-.chat-container { display: flex; flex-direction: column; height: 70vh; justify-content: space-between; }
-#message-log { flex-grow: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-.message { background: #21152e; padding: 10px 15px; border-radius: 15px; align-self: flex-start; max-width: 80%; }
-.message.sent { background: #7e22ce; align-self: flex-end; }
-.snap-warning { font-size: 11px; color: #f43f5e; display: block; margin-top: 4px; }
-.input-group { display: flex; gap: 10px; padding: 10px; background: #21152e; border-radius: 10px; }
-input[type="text"] { flex-grow: 1; background: transparent; border: none; color: white; padding: 10px; outline: none; }
-.send-btn { background: #c084fc; border: none; color: #100b19; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-
-.profile-header { text-align: center; padding: 20px; }
-.profile-avatar { width: 100px; height: 100px; border-radius: 50%; background: #331c4e; margin: auto; display: grid; place-items: center; font-size: 40px; margin-bottom: 10px; }
-.grid-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 15px; }
-.grid-post-item { aspect-ratio: 1; background: #21152e; display: grid; place-items: center; font-size: 12px; color: #6b7280; }
-
-section { display: none; }
-section.active { display: block; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBO - سۆشیال میدیای نوێ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #100b19; color: white; font-family: sans-serif; text-align: center; }
+    
+    /* Login Section Styles */
+    .login-section {
+      max-width: 400px;
+      margin: 50px auto;
+      background: #21152e;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+    }
+    .login-input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #331c4e;
+      background: #100b19;
+      color: white;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: none;
+      background: #4ecca3;
+      color: #100b19;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
 
-<header>💜 VIBO</header>
+  <!-- Login Section -->
+  <div class="login-section">
+    <h2>چوونەژوورەوە بۆ VIBO</h2>
+    <input type="email" id="email" class="login-input" placeholder="ئیمەیڵ بنووسە">
+    <input type="password" id="password" class="login-input" placeholder="وشەی نهێنی بنووسە">
+    <br>
+    <button id="loginBtn" class="login-btn">چوونەژوورەوە</button>
+    <button id="signupBtn" class="login-btn" style="margin-top: 5px; background: #331c4e; color: white;">دروستکردنی ئەکاونت</button>
+    <p id="authMsg" style="margin-top: 10px; font-size: 14px;"></p>
+  </div>
 
-<!-- Login Section -->
-<div class="login-section" id="login-form">
-  <h2 style="color: #c084fc;">چوونەژوورەوە</h2>
-  <input type="email" class="login-input" id="email-input" placeholder="ئیمەیڵەکەت">
-  <input type="password" class="login-input" id="password-input" placeholder="وشەی نهێنی">
-  <button class="login-btn" onclick="handleLogin()">چوونەژوورەوە</button>
-</div>
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCKb8xySlvb3RDeuGvJb8taoy4NhWkvWkM",
+      authDomain: "add-project-580b6.firebaseapp.com",
+      projectId: "add-project-580b6",
+      storageBucket: "add-project-580b6.firebasestorage.app",
+      messagingSenderId: "1036036624700",
+      appId: "1:1036036624700:web:51de6ddb7d56bcc7c20e39"
+    };
+    firebase.initializeApp(firebaseConfig);
 
-<!-- Main Application Content -->
-<main id="main-app">
-<nav>
-<a href="#" onclick="showSection('home')">سەرەکی</a>
-<a href="#" onclick="showSection('videos')">ڤیدیۆکان</a>
-<a href="#" onclick="showSection('chat')">چات</a>
-<a href="#" onclick="showSection('profile')">پرۆفایل</a>
-</nav>
+    // Authentication Logic
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    const authMsg = document.getElementById('authMsg');
 
-<!-- Home Section -->
-<section id="home" class="active">
-<h2>ستۆرییەکان ✨</h2>
-<div class="story-container">
-<div class="story-ring add" onclick="triggerCamera()">
-<span style="font-size: 30px; color: #c084fc;">+</span>
-</div>
-<div class="story-ring"><img src="https://picsum.photos/200?random=1" alt="Ali"></div>
-<div class="story-ring"><img src="https://picsum.photos/200?random=2" alt="Sara"></div>
-<div class="story-ring"><img src="https://picsum.photos/200?random=3" alt="John"></div>
-</div>
+    signupBtn.addEventListener('click', () => {
+      const email = emailInput.value;
+      const password = passwordInput.value;
+      
+      firebase.auth().createUserWithEmailAndPassword(email, password)
+        .then(() => {
+          authMsg.style.color = '#4ecca3';
+          authMsg.innerText = 'ئەکاونت بە سەرکەوتوویی دروستکرا!';
+        })
+        .catch((error) => {
+          authMsg.style.color = '#ff6b6b';
+          authMsg.innerText = 'هەڵە: ' + error.message;
+        });
+    });
 
-<h2>پۆستی بەکارهێنەران 🌟</h2>
-<div class="feed-container">
-<div class="video-card">
-<video controls src="https://www.w3schools.com/html/mov_bbb.mp4"></video>
-<div class="video-info">
-<h3>سڵاو لە جیهانی VIBO! 💜</h3>
-<p>ئەمە ڤیدیۆی تاقیکردنەوەی فیدی سەرەکییە.</p>
-<div class="video-actions">
-<button class="action-btn" onclick="likeVideo(this)">❤️ <span class="like-count">0</span></button>
-<button class="action-btn" onclick="openCommentModal()">💬 کۆمێنت</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Videos Section -->
-<section id="videos">
-<h2>ڤیدیۆی خێرا (Reels) 🎥</h2>
-<div class="feed-container">
-<div class="video-card">
-<video loop autoplay muted src="https://assets.mixkit.co/videos/preview/mixkit-taking-videos-of-a-woman-spinning-42999-large.mp4"></video>
-</div>
-</div>
-</section>
-
-<!-- Chat Section -->
-<section id="chat">
-<h2>نامەکان (سناپ چات) 💬</h2>
-<div class="chat-container">
-<div id="message-log">
-<div class="message">سڵاو! ئەمە نامەیەکە و دوای 5 چرکە دەسڕێتەوە. <span class="snap-warning">ئەم نامەیە کاتییە</span></div>
-</div>
-<div class="input-group">
-<input type="text" id="chat-input" placeholder="نامەیەک بنووسە...">
-<button class="send-btn" onclick="sendSnap()">ناردن</button>
-</div>
-</div>
-</section>
-
-<!-- Profile Section -->
-<section id="profile">
-<h2>پرۆفایلی تۆ 👤</h2>
-<div class="profile-header">
-<div class="profile-avatar">v</div>
-<h3>بەژداربووی VIBO</h3>
-<p>هەژماری فەرمی لە تۆڕی کۆمەڵایەتی ڤایبۆ</p>
-</div>
-<div class="grid-posts">
-<div class="grid-post-item">ڤیدیۆی ١</div>
-<div class="grid-post-item">ڤیدیۆی ٢</div>
-<div class="grid-post-item">ڤیدیۆی ٣</div>
-</div>
-</section>
-</main>
-
-<script>
-function handleLogin() {
-  const email = document.getElementById('email-input').value;
-  const password = document.getElementById('password-input').value;
-  
-  if(email && password) {
-    document.getElementById('login-form').style.display = 'none';
-    document.getElementById('main-app').style.display = 'block';
-  } else {
-    alert('تکایە هەردوو خانەی ئیمەیڵ و وشەی نهێنی پڕ بکەرەوە.');
-  }
-}
-
-function showSection(sectionId) {
-  document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
-  document.getElementById(sectionId).classList.add('active');
-}
-
-function triggerCamera() {
-  alert("کامێرا کرایەوە!");
-}
-
-function likeVideo(btn) {
-  let countSpan = btn.querySelector('.like-count');
-  let currentLikes = parseInt(countSpan.innerText);
-  countSpan.innerText = currentLikes + 1;
-  btn.style.color = '#f43f5e';
-}
-
-function openCommentModal() {
-  let comment = prompt("کۆمێنتەکەت بنووسە:");
-  if (comment) {
-    alert("کۆمێنتەکەت بڵاوکرایەوە: " + comment);
-  }
-}
-
-function sendSnap() {
-  let input = document.getElementById('chat-input');
-  let log = document.getElementById('message-log');
-  if (input.value.trim() === "") return;
-
-  let msgDiv = document.createElement('div');
-  msgDiv.className = 'message sent';
-  msgDiv.innerHTML = input.value + '<span class="snap-warning">نامەیەکی کاتی (دوای 5 چرکە دەسڕێتەوە)</span>';
-  
-  log.appendChild(msgDiv);
-  input.value = '';
-  log.scrollTop = log.scrollHeight;
-
-  setTimeout(() => {
-    msgDiv.remove();
-  }, 5000);
-}
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-<script>
-  const firebaseConfig = {
-    apiKey: const firebaseConfig = {
-  apiKey: "AIzaSyCKb8xySlvb3RDeuGvJb8taoy4NhWkvWkM",
-  authDomain: "add-project-580b6.firebaseapp.com",
-  projectId: "add-project-580b6",
-  storageBucket: "add-project-580b6.firebasestorage.app",
-  messagingSenderId: "1036036624700",
-  appId: "1:1036036624700:web:51de6ddb7d56bcc7c20e39"
-};
-    authDomain: "add-project-580b6.firebaseapp.com",
-    projectId: "add-project-580b6",
-    storageBucket: "add-project-580b6.appspot.com",
-    messagingSenderId: "1036036624700",
-    appId: "1:1036036624700:web:51de6ddb7d56bcc7c20e39"
-  };
-  firebase.initializeApp(firebaseConfig);
-</script>
-
+    loginBtn.addEventListener('click', () => {
+      const email = emailInput.value;
+      const password = passwordInput.value;
+      
+      firebase.auth().signInWithEmailAndPassword(email, password)
+        .then(() => {
+          authMsg.style.color = '#4ecca3';
+          authMsg.innerText = 'بە سەرکەوتوویی چووکە ژوورەوە!';
+        })
+        .catch((error) => {
+          authMsg.style.color = '#ff6b6b';
+          authMsg.innerText = 'هەڵە: ' + error.message;
+        });
+    });
+  </script>
 
 </body>
 </html>
-
