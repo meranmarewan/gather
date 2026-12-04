@@ -514,8 +514,22 @@
       document.getElementById('feedContainer').insertAdjacentHTML('afterbegin', postHTML);
       document.getElementById('postInput').value = '';
     });
+    function switchTab(tabId, element) {
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    const target = document.getElementById(tabId);
+    if (target) {
+        target.classList.add('active');
+    }
+    if (element) {
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        element.classList.add('active');
+    }
+}
   </script>
-
 </body>
     <!-- شریتی خوارەوە -->
     <nav class="bottom-nav">
