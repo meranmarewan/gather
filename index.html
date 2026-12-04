@@ -242,7 +242,100 @@
       font-size: 13px;
       color: #a78bfa;
       margin-bottom: 8px;
-    }
+    } 
+/* پەنجەرەی ناوەوەی چات */
+.chat-window {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-dark);
+    z-index: 2000;
+    display: none;
+    flex-direction: column;
+}
+
+.chat-window.open {
+    display: flex;
+}
+
+.chat-header {
+    background-color: var(--card-dark);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #2e2344;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.messages-area {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msg {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.msg.received {
+    background-color: var(--card-dark);
+    align-self: flex-start;
+    border-bottom-right-radius: 4px;
+}
+
+.msg.sent {
+    background-color: var(--accent-green);
+    color: #120d1d;
+    align-self: flex-end;
+    font-weight: 500;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input-area {
+    background-color: var(--card-dark);
+    padding: 10px 15px;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #2e2344;
+}
+
+.chat-input-area input {
+    flex: 1;
+    background-color: var(--bg-dark);
+    border: 1px solid #2e2344;
+    border-radius: 20px;
+    padding: 10px 15px;
+    color: white;
+    outline: none;
+}
+
+.send-btn {
+    background-color: var(--accent-green);
+    color: #120d1d;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -278,6 +371,7 @@
     <!-- ٣. بەشی تەلەفۆن (پەیوەندییەکان) -->
     <div id="calls-tab" class="tab-content">
         <h3 style="margin-bottom: 15px; font-size: 18px;">پەیوەندییەکان</h3>
+        
 
         <div class="user-card">
             <div class="user-info">
