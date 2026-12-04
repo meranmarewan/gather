@@ -1,6 +1,149 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
+      <!-- ئایکۆنەکانی FontAwesome بۆ جوانکاری -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #120d1d;
+            --card-dark: #1e162e;
+            --accent-green: #4ade80;
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 80px;
+        }
+
+        .header {
+            background-color: var(--card-dark);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2e2344;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--accent-green);
+            letter-spacing: 1px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 15px;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-card {
+            background-color: var(--card-dark);
+            padding: 12px 15px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #4ade80, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #120d1d;
+        }
+
+        .user-details h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .user-details p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .call-btn {
+            background-color: rgba(74, 222, 128, 0.15);
+            color: var(--accent-green);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background-color: var(--card-dark);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid #2e2344;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            gap: 5px;
+            cursor: pointer;
+            width: 33%;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--accent-green);
+        }
+    </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VIBO - سۆشیال میدیای نوێ</title>
@@ -103,7 +246,50 @@
   </style>
 </head>
 <body>
+    <!-- سەرپەڕەی ئەپەکە -->
+    <div class="header">
+        <div class="logo">VIBO</div>
+        <i class="fa-solid fa-bell" style="color: var(--text-muted); font-size: 18px;"></i>
+    </div>
 
+    <!-- ١. بەشی سەرەکی (پۆستەکان) -->
+    <div id="home-tab" class="tab-content active">
+        <div style="background: var(--card-dark); padding: 15px; border-radius: 14px; margin-bottom: 15px;">
+            <p style="color: var(--text-muted); font-size: 14px;">لێرە پۆستەکانت دادەنێیت...</p>
+        </div>
+    </div>
+
+    <!-- ٢. بەشی چاتەکان -->
+    <div id="chat-tab" class="tab-content">
+        <h3 style="margin-bottom: 15px; font-size: 18px;">نامەکان</h3>
+        
+        <div class="user-card">
+            <div class="user-info">
+                <div class="avatar">ڕ</div>
+                <div class="user-details">
+                    <h4>ڕێوان</h4>
+                    <p>سڵاو، چۆنیت؟</p>
+                </div>
+            </div>
+            <span style="font-size: 11px; color: var(--accent-green);">ئێستا</span>
+        </div>
+    </div>
+
+    <!-- ٣. بەشی تەلەفۆن (پەیوەندییەکان) -->
+    <div id="calls-tab" class="tab-content">
+        <h3 style="margin-bottom: 15px; font-size: 18px;">پەیوەندییەکان</h3>
+
+        <div class="user-card">
+            <div class="user-info">
+                <div class="avatar">ڕ</div>
+                <div class="user-details">
+                    <h4>ڕێوان</h4>
+                    <p><i class="fa-solid fa-arrow-down-left" style="color: var(--accent-green);"></i> پەیوەندی هاتوو</p>
+                </div>
+            </div>
+            <button class="call-btn" onclick="alert('پەیوەندی دەستی پێکرد...')"><i class="fa-solid fa-phone"></i></button>
+        </div>
+    </div>
   <!-- 1. شاشەی چوونەژوورەوە -->
   <div id="authSection" class="login-section">
     <h2>بەخێربێیت بۆ VIBO</h2>
@@ -237,4 +423,32 @@
   </script>
 
 </body>
+    <!-- شریتی خوارەوە -->
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('home-tab', this)">
+            <i class="fa-solid fa-house"></i>
+            <span>سەرەکی</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('chat-tab', this)">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>چات</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('calls-tab', this)">
+            <i class="fa-solid fa-phone"></i>
+            <span>تەلەفۆن</span>
+        </div>
+    </nav>
+
+    <script>
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(nav => {
+                nav.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            element.classList.add('active');
+        }
+    </script>
 </html>
