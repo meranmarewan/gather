@@ -219,7 +219,42 @@
         <i class="fa-solid fa-bell" style="color: var(--accent-green); font-size: 20px;"></i>
     </div>
  
+<!-- تابی یەکەم: سەرەکی (Home) -->  
     <!-- تابی یەکەم: سەرەکی (Home) -->
+    <div id="home-tab" class="tab-content active">
+        <div style="padding: 15px;">
+            
+            <!-- بۆکسی دروستکردنی پۆستی نوێ -->
+            <div class="create-post-card">
+                <textarea id="postInput" class="create-post-input" rows="3" placeholder="چ شتێک لە مێشکدایە؟ بنووسە..."></textarea>
+                <button class="create-post-btn" onclick="addNewPost()">پۆست کردن</button>
+            </div>
+
+            <!-- کارتی پۆستی نموونەیی -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar">V</div>
+                    <div class="post-user-info">
+                        <h4>ڕەوان</h4>
+                        <span>کەمێک پێش ئێستا</span>
+                    </div>
+                </div>
+                <div class="post-body">
+                    بەخێر هاتن بۆ ئەپی VIBO! ئەمە یەکەم پۆستە لە سیستەمی نوێماندا. 🚀
+                </div>
+                <div class="post-footer">
+                    <button class="post-action-btn" onclick="this.classList.toggle('liked')">
+                        <i class="fa-regular fa-heart"></i> لایک
+                    </button>
+                    <button class="post-action-btn">
+                        <i class="fa-regular fa-comment"></i> کۆمێنت
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
     <div id="home-tab" class="tab-content active">
         <div style="padding: 15px;">
             <!-- کارتی پۆستی نموونەیی -->
