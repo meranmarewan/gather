@@ -381,5 +381,32 @@
     }
 </script>
 
+<script>
+    // کاتێک پەڕەکە دەکرێتەوە، پۆستە پاشەکەوتکراوەکان بهێنە
+    window.onload = function() {
+        const savedPosts = localStorage.getItem('vibo_posts');
+        if (savedPosts) {
+            const homeTab = document.getElementById('home-tab');
+            const firstPostCard = homeTab.querySelector('.post-card');
+            
+            if (firstPostCard) {
+                firstPostCard.insertAdjacentHTML('beforebegin', savedPosts);
+            }
+        }
+    };
+
+    function saveAllPosts() {
+        const homeTab = document.getElementById('home-tab');
+        const postCards = homeTab.querySelectorAll('.post-card');
+        let allPostsHTML = "";
+        
+        postCards.forEach(card => {
+            allPostsHTML += card.outerHTML;
+        });
+
+        localStorage.setItem('vibo_posts', allPostsHTML);
+    }
+</script>
+
 </body>
 </html>
