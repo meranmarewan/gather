@@ -408,5 +408,26 @@
     }
 </script>
 
+    // فەنکشنی لایک کردن بە شێوازێکی کارا
+    function toggleLike(button) {
+        button.classList.toggle('liked');
+        const icon = button.querySelector('i');
+        const countSpan = button.querySelector('.like-count');
+        
+        let count = parseInt(countSpan.textContent);
+        
+        if (button.classList.contains('liked')) {
+            icon.classList.remove('fa-regular');
+            icon.classList.add('fa-solid');
+            count++;
+        } else {
+            icon.classList.remove('fa-solid');
+            icon.classList.add('fa-regular');
+            count--;
+        }
+        
+        countSpan.textContent = count;
+    }
+
 </body>
 </html>
