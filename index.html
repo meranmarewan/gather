@@ -100,3 +100,74 @@
         }
     </style>
 </head>
+<body>
+    <!-- سەرۆکی سەرەکی ئەپەکە (Header) -->
+    <div class="header">
+        <div class="logo">VIBO</div>
+        <i class="fa-solid fa-bell" style="color: var(--accent-green); font-size: 20px;"></i>
+    </div>
+
+    <!-- تابی یەکەم: سەرەکی (Home) -->
+    <div id="home-tab" class="tab-content active">
+        <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+            <h3>بەخێر هاتیت بۆ VIBO</h3>
+            <p>لێرە پۆستەکانت دەرکەوتن...</p>
+        </div>
+    </div>
+
+    <!-- تابی دووەم: ئینبۆکس / چات (Inbox) -->
+    <div id="inbox-tab" class="tab-content">
+        <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+            <h3>نامەکان</h3>
+            <p>هیچ نامەیەک نییە</p>
+        </div>
+    </div>
+
+    <!-- تابی سێیەم: گەڕان / ئێکسپلۆر (Explore) -->
+    <div id="explore-tab" class="tab-content">
+        <div style="padding: 20px; text-align: center; color: var(--text-muted);">
+            <h3>گەڕان</h3>
+            <p>گەڕان لەناو ئەپەکەدا...</p>
+        </div>
+    </div>
+
+    <!-- شریتی خوارەوە بۆ گواستنەوەی تابەکان -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" onclick="switchTab('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('inbox')">
+            <i class="fa-solid fa-inbox"></i>
+            <span>Inbox</span>
+        </a>
+        <a class="nav-item" onclick="switchTab('explore')">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+        </a>
+    </nav>
+
+    <!-- کۆدی جاوا سکریپت بۆ گۆڕینی تابەکان -->
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (tabName === 'home') {
+                document.getElementById('home-tab').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else if (tabName === 'inbox') {
+                document.getElementById('inbox-tab').classList.add('active');
+                event.currentTarget.classList.add('active');
+            } else if (tabName === 'explore') {
+                document.getElementById('explore-tab').classList.add('active');
+                event.currentTarget.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
