@@ -335,5 +335,51 @@
             }
         }
     </script>
+    <script>
+    function addNewPost() {
+        const input = document.getElementById('postInput');
+        const text = input.value.trim();
+        
+        if (text === "") return; // ئەگەر بۆش بوو هیچ نەکات
+
+        const homeTab = document.getElementById('home-tab');
+        
+        // دروستکردنی کارتی پۆستی نوێ
+        const newPostHTML = `
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="post-avatar">V</div>
+                    <div class="post-user-info">
+                        <h4>ڕەوان</h4>
+                        <span>ئێستا</span>
+                    </div>
+                </div>
+                <div class="post-body">
+                    ${text}
+                </div>
+                <div class="post-footer">
+                    <button class="post-action-btn" onclick="this.classList.toggle('liked')">
+                        <i class="fa-regular fa-heart"></i> لایک
+                    </button>
+                    <button class="post-action-btn">
+                        <i class="fa-regular fa-comment"></i> کۆمێنت
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // زیادکردنی پۆستەکە بۆ دوای بۆکسی پۆستکردن
+        const firstPostCard = homeTab.querySelector('.post-card');
+        if (firstPostCard) {
+            firstPostCard.insertAdjacentHTML('beforebegin', newPostHTML);
+        } else {
+            homeTab.querySelector('div').insertAdjacentHTML('beforeend', newPostHTML);
+        }
+
+        // پاککردنەوەی خانەی نووسین
+        input.value = "";
+    }
+</script>
+
 </body>
 </html>
