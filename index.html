@@ -166,6 +166,50 @@
         .post-action-btn:hover, .post-action-btn.liked {
             color: var(--accent-green);
         }
+        
+                /* ستایڵی بەشی دروستکردنی پۆست */
+        .create-post-card {
+            background-color: var(--card-dark);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #2e2344;
+        }
+
+        .create-post-input {
+            width: 100%;
+            background-color: #120d1d;
+            border: 1px solid #2e2344;
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            margin-bottom: 12px;
+            font-family: inherit;
+        }
+
+        .create-post-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .create-post-btn {
+            background-color: var(--accent-green);
+            color: #120d1d;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .create-post-btn:hover {
+            opacity: 0.9;
+        }
+        
     </style>
 </head>
 <body>
